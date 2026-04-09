@@ -1,0 +1,28 @@
+<launch>
+  <arg name="server_ip" default="192.168.1.10"/>
+  <arg name="local_ip" default=""/>
+  <arg name="local_interface" default="usb0"/>
+  <arg name="local_interface_static_ip" default=""/>
+  <arg name="local_interface_static_prefix_len" default="24"/>
+  <arg name="display_window_name" default="baton_mini_stereo_view_demo"/>
+  <arg name="display_window_width" default="1280"/>
+  <arg name="display_window_height" default="480"/>
+  <arg name="enable_display" default="true"/>
+  <arg name="loop_rate_hz" default="30.0"/>
+
+  <node pkg="baton_mini_use_demo"
+        type="baton_mini_stereo_view_demo"
+        name="baton_mini_stereo_view_demo"
+        output="screen">
+    <param name="server_ip" value="$(arg server_ip)"/>
+    <param name="local_ip" value="$(arg local_ip)"/>
+    <param name="local_interface" value="$(arg local_interface)"/>
+    <param name="local_interface_static_ip" value="$(arg local_interface_static_ip)"/>
+    <param name="local_interface_static_prefix_len" value="$(arg local_interface_static_prefix_len)"/>
+    <param name="display_window_name" value="$(arg display_window_name)"/>
+    <param name="display_window_width" value="$(arg display_window_width)"/>
+    <param name="display_window_height" value="$(arg display_window_height)"/>
+    <param name="enable_display" value="$(arg enable_display)"/>
+    <param name="loop_rate_hz" value="$(arg loop_rate_hz)"/>
+  </node>
+</launch>
